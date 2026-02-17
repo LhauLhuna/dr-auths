@@ -1,0 +1,48 @@
+image: node:22.14.0
+
+pipelines:
+  default:
+    - parallel:
+        - step:
+            name: Build and Test
+            caches:
+              - node
+            script:
+              - git config --global url."https://x-token-auth:${FTECH}@bitbucket.org/".insteadOf "https://binary07@bitbucket.org/"
+              - npm install
+              - npm audit fix
+              - npm test
+            services: 
+              - postgres
+              - redis
+        - step:
+            name: Code linting
+            script:
+              - git config --global url."https://x-token-auth:${FTECH}@bitbucket.org/".insteadOf "https://binary07@bitbucket.org/"
+              - npm install
+              - npx eslint .
+            caches:
+              - node
+        - step:
+            name: Coverage checks
+            script:
+              - git config --global url."https://x-token-auth:${FTECH}@bitbucket.org/".insteadOf "https://binary07@bitbucket.org/"
+              - npm install
+              - npm audit fix
+              - npm run test:coverage
+              - npm run test:coverage-level
+            caches:
+              - node
+            services: 
+              - postgres
+              - redis 
+definitions: 
+  services: 
+    postgres: 
+      image: postgres 
+      variables: 
+        POSTGRES_DB: 'test' 
+        POSTGRES_USER: 'postgres'
+        POSTGRES_PASSWORD: 'secret'
+    redis:
+      image: redis

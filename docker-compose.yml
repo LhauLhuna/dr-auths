@@ -1,0 +1,48 @@
+version: '3'
+services:
+  facturatech-auths-db:                                
+    image: postgres:12.6    
+    container_name: facturatech-auths-db-container
+    ports:
+      - "54321:5432"
+    volumes:
+      - postgresdb:/var/lib/postgresql
+    environment:                    
+      POSTGRES_USER: postgres           
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: facturatech-auths
+    networks:
+      facturatech-network:
+        aliases:
+          - facturatech-auths-db-container
+  facturatech-auths:
+    build:
+      context: ./
+      dockerfile: Dockerfile
+    image: facturatech-auths-image
+    container_name: facturatech-auths-container
+    networks:
+      facturatech-network:
+        aliases:
+          - facturatech-auths-container
+    ports:
+      - 3001:3001
+    env_file: .env 
+  facturatech-auths-worker:
+    build:
+      context: ./
+      dockerfile: Dockerfile.worker
+    image: facturatech-auths-worker-image
+    container_name: facturatech-auths-worker-container
+    env_file: .env 
+    networks:
+      facturatech-network:
+        aliases:
+          - facturatech-auths-worker-container
+volumes:
+  postgresdb:
+    driver: local
+     
+networks:
+  facturatech-network:
+    external: true

@@ -1,0 +1,31 @@
+version: '3'
+services:
+  facturatech-auths:
+    build:
+      context: ./
+      dockerfile: Dockerfile
+    image: facturatech-auths-image
+    container_name: facturatech-auths-container
+    networks:
+      facturatech-network:
+        aliases:
+          - facturatech-auths-container
+    ports:
+      - 3001:3001
+  facturatech-auths-worker:
+    build:
+      context: ./
+      dockerfile: Dockerfile.worker
+    image: facturatech-auths-worker-image
+    container_name: facturatech-auths-worker-container
+    networks:
+      facturatech-network:
+        aliases:
+          - facturatech-auths-worker-container
+volumes:
+  postgresdb:
+    driver: local
+     
+networks:
+  facturatech-network:
+    external: true

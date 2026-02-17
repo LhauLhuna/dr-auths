@@ -1,0 +1,66 @@
+{
+  "name": "dr-auths",
+  "version": "1.0.0",
+  "description": "dr auths",
+  "main": "index.js",
+  "engines": {
+    "node": "22.14.0"
+  },
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "pretest": "npm run eslint-fix",
+    "prestart": "npm run eslint-fix",
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "test": "knex migrate:latest && mocha \"tests/**/*Test.js\" --recursive --exit",
+    "test:coverage": "nyc npm run test",
+    "test:coverage-level": "nyc check-coverage --lines 90",
+    "migrate:latest": "knex migrate:latest",
+    "migrate:rollback": "knex migrate:rollback",
+    "seed:run": "knex seed:run",
+    "eslint-fix": "npx eslint . --fix"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://lhaulhuna@github.org/ftechco/dr-auths.git"
+  },
+  "keywords": [
+    "dr-auths"
+  ],
+  "author": "Lhau Lhuna",
+  "license": "ISC",
+  "homepage": "https://github/lhaulhuna/dr-auths#readme",
+  "dependencies": {
+    "@facturatech-library/utils": "^1.0.0",
+    "@facturatech-middleware/package": "^1.0.0",
+    "@facturatech/start": "^1.0.0",
+    "@hapi/joi-date": "^2.0.1",
+    "axios": "^1.7.7",
+    "bcryptjs": "^2.4.3",
+    "bluebird": "^3.7.2",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-async-errors": "^3.1.1",
+    "express-fileupload": "^1.5.1",
+    "form-data": "^4.0.1",
+    "joi": "^17.13.3",
+    "jsonwebtoken": "^9.0.2",
+    "knex": "^3.1.0",
+    "node-cron": "^3.0.3",
+    "opossum": "^8.1.4",
+    "pg": "^8.13.0"
+  },
+  "devDependencies": {
+    "chai": "^4.3.7",
+    "chai-http": "^4.3.0",
+    "eslint": "^9.24.0",
+    "eslint-config-google": "^0.14.0",
+    "mocha": "^11.1.0",
+    "nock": "^13.5.5",
+    "nodemon": "^3.1.7",
+    "nyc": "^17.1.0",
+    "sinon": "^19.0.2"
+  }
+}

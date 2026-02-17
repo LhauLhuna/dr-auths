@@ -1,0 +1,11 @@
+FROM --platform=linux/amd64 node:20.11.0-alpine3.18
+
+WORKDIR /app
+
+COPY . .
+
+COPY .env .env
+
+ENV APP_ENV .env
+
+CMD ["sh", "-c", "sleep 1; node run-worker.js"]
